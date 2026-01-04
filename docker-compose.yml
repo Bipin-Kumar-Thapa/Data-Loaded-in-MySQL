@@ -1,0 +1,68 @@
+version: '3'
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=airflow
+      - POSTGRES_PASSWORD=airflow
+      - POSTGRES_DB=airflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-db-volume:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: text_db
+      MYSQL_USER: airflow
+      MYSQL_PASSWORD: airflow
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-db-volume:/var/lib/mysql
+
+  pipeline-webserver:
+    image: apache/airflow:2.7.3
+    depends_on:
+      - postgres
+      - mysql
+    ports:
+      - "8090:8080"
+    environment:
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__WEBSERVER__SECRET_KEY=supersecretkey
+      - AIRFLOW_UID=50000
+      - _PIP_ADDITIONAL_REQUIREMENTS=mysql-connector-python
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./gdrive_credentials:/opt/Load/gdrive_credentials
+      - ./downloads:/opt/Load/downloads
+    command: webserver
+
+  pipeline-scheduler:
+    image: apache/airflow:2.7.3
+    depends_on:
+      - postgres
+      - mysql
+    environment:
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__WEBSERVER__SECRET_KEY=supersecretkey
+      - AIRFLOW_UID=50000
+      - _PIP_ADDITIONAL_REQUIREMENTS=mysql-connector-python
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./gdrive_credentials:/opt/Load/gdrive_credentials
+      - ./downloads:/opt/Load/downloads
+    command: scheduler
+
+volumes:
+  postgres-db-volume:
+  mysql-db-volume:

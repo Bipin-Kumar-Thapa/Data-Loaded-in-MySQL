@@ -1,0 +1,11 @@
+id,name,age,email,city
+1,Aarav Sharma,22,aarav.sharma@example.com,Kathmandu
+2,Sita Koirala,25,sita.koirala@example.com,Pokhara
+3,Ram Adhikari,30,ram.adhikari@example.com,Lalitpur
+4,Anita Thapa,28,anita.thapa@example.com,Bhaktapur
+5,Bikash Gurung,35,bikash.gurung@example.com,Chitwan
+6,Aarav Sharma,22,aarav.sharma@example.com,Kathmandu
+7,Sita Koirala,25,sita.koirala@example.com,Pokhara
+8,Ram Adhikari,30,ram.adhikari@example.com,Lalitpur
+9,Anita Thapa,28,anita.thapa@example.com,Bhaktapur
+10,Bikash Gurung,35,bikash.gurung@example.com,Chitwan
